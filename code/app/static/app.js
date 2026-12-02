@@ -36,6 +36,9 @@
     latency: $("#latency"),
     payload: $("#payload"),
     requestLog: $("#requestLog"),
+    pipelineHost: $("#pipelineHost"),
+    pipelineDomain: $("#pipelineDomain"),
+    pipelineDot: $("#pipelineDot"),
   };
 
   /* ------------------------------------------------------------------ */
@@ -519,4 +522,16 @@
   ping();
   loadHistory();
   setInterval(ping, 45000);
+
+  // estado del dominio según dónde se esté sirviendo la app
+  const host = location.hostname;
+  el.pipelineHost.textContent = host;
+  if (host === "calculadora.ciberweb.cloud") {
+    el.pipelineDot.classList.remove("wait");
+    el.pipelineDot.classList.add("ok");
+    el.pipelineDot.setAttribute("aria-label", "activo");
+    el.pipelineDomain.textContent = "activo · TLS";
+  } else {
+    el.pipelineDomain.textContent = "pendiente de DNS";
+  }
 })();
