@@ -9,6 +9,8 @@ Hecha como taller de *vibe coding* de [CIBERWEB](https://www.ciberweb.cl).
 **Demo:** https://calculadora-vibe-911321995131.us-central1.run.app
 **Dominio propio:** https://calculadora.ciberweb.cloud
 
+![Interfaz de CalcVibe](docs/preview.png)
+
 ```
 code/
   app/
