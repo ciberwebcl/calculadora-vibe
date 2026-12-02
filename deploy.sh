@@ -4,7 +4,7 @@
 set -euo pipefail
 
 PROJECT_ID="${1:-$(gcloud config get-value project 2>/dev/null)}"
-REGION="${2:-southamerica-west1}"
+REGION="${2:-us-central1}"
 SERVICE="${3:-calculadora}"
 
 echo "Proyecto: $PROJECT_ID"

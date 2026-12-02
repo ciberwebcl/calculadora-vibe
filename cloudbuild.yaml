@@ -37,7 +37,7 @@ images:
   - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest
 
 substitutions:
-  _REGION: southamerica-west1
+  _REGION: us-central1
   _REPO: calculadora
   _SERVICE: calculadora
 

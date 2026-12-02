@@ -6,6 +6,9 @@ un árbol de nodos permitidos. No hay `eval()` en ninguna parte.
 
 Hecha como taller de *vibe coding* de [CIBERWEB](https://www.ciberweb.cl).
 
+**Demo:** https://calculadora-vibe-911321995131.us-central1.run.app
+**Dominio propio:** https://calculadora.ciberweb.cloud
+
 ```
 code/
   app/
@@ -87,7 +90,7 @@ acotados para evitar desbordes.
 
 ```bash
 PROJECT_ID=tu-proyecto
-REGION=southamerica-west1
+REGION=us-central1
 SERVICE=calculadora
 
 gcloud run deploy $SERVICE \
@@ -108,7 +111,7 @@ de la variable `PORT` que inyecta la plataforma.
 ## Dominio propio
 
 ```bash
-gcloud run domain-mappings create \
+gcloud beta run domain-mappings create \
   --service $SERVICE \
   --domain calculadora.tudominio.cl \
   --region $REGION
@@ -117,6 +120,10 @@ gcloud run domain-mappings create \
 El comando devuelve los registros DNS (normalmente `CNAME` a
 `ghs.googlehosted.com`); se crean en el proveedor del dominio y el certificado
 TLS se emite solo.
+
+> Los mapeos de dominio de Cloud Run **no están disponibles** en
+> `southamerica-west1` ni `southamerica-east1` (devuelven `501`). Para usar
+> dominio propio hay que desplegar en una región soportada, como `us-central1`.
 
 ## Variables de entorno
 
